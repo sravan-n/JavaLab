@@ -1,25 +1,40 @@
 public class Experiment {
-    public String summary;
-    Measurement[] measurements = new Measurement[10];
+    private String summary;
+    private Measurement[] measurements = new Measurement[10];
+
+    public Experiment() {
+        this("New Experiment");
+    }
+
+    public Experiment(String summary) {
+        this.summary = summary;
+    }
+
+    public String getSummary() {
+        return summary;
+    }
+
+    public void setSummary(String summary) {
+        this.summary = summary;
+    }
 
     public void addMeasurement(String note, double value, String unit) {
         for (int i = 0; i < measurements.length; i++) {
             if (measurements[i] == null) {
-                measurements[i] = new Measurement();
-                measurements[i].setMeasurementDetails(note, value, unit);
+                measurements[i] = new Measurement(note, value, unit);
                 break;
             }
         }
     }
 
-    String experimentReport() {
+    public String experimentReport() {
         String result = "\n"+summary+"\nMeasurements:";
         for (int i = 0; i < measurements.length; i++) {
             if (measurements[i] == null) {
                 break;
             } else  {
-                result += "\n\t"+(i+1)+ " " + measurements[i].note + "\t" + measurements[i].value +
-                        " " + measurements[i].unit;
+                result += "\n\t"+(i+1)+ " " + measurements[i].getNote() + "\t" + measurements[i].getValue() +
+                        " " + measurements[i].getValue();
             }
         }
         return result;

@@ -1,13 +1,25 @@
 public class Measurement {
-    final String[] SI_UNITS = {"s", "m", "kg", "A", "K", "mol", "cd"};
-    final String[] IMPERIAL_UNITS = {"ft", "lb", "F"};
+    private final String[] SI_UNITS = {"s", "m", "kg", "A", "K", "mol", "cd"};
+    private final String[] IMPERIAL_UNITS = {"ft", "lb", "F"};
 
-    final double ft2m = 0.3048;
-    final double lb2kg = 0.4536;
+    private final double ft2m = 0.3048;
+    private final double lb2kg = 0.4536;
 
-    String note;
-    double value;
-    String unit;
+    private String note;
+    private double value;
+    private String unit;
+
+    public String getNote() {
+        return note;
+    }
+
+    public double getValue() {
+        return value;
+    }
+
+    public String getUnit() {
+        return unit;
+    }
 
     public boolean isSI(String unit) {
         for (int i = 0; i <= SI_UNITS.length-1; i++) {
@@ -45,7 +57,7 @@ public class Measurement {
         };
     }
 
-    public void setMeasurementDetails(String note, double value, String unit) {
+    public Measurement(String note, double value, String unit) {
         this.note = (note == null) ? "No Notes" : note;
         if (isSI(unit)) {
             this.unit = unit;
