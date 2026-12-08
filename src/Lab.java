@@ -1,5 +1,5 @@
 public class Lab {
-    public static void main() {
+    static void main() {
         Experiment e1  = new Experiment();
         e1.addMeasurement("Initial weight", 24.57, "kg");
         e1.addMeasurement("Imperial unit check", 42, "lb");
