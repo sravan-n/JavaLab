@@ -1,5 +1,8 @@
 public class Lab {
     static void main() {
+        double meters = Measurement.convertValue("ft", 12.5);
+        System.out.println("Converted meters : " + meters);
+
         Experiment e1  = new Experiment();
         e1.addMeasurement("Initial weight", 24.57, "kg");
         e1.addMeasurement("Imperial unit check", 42, "lb");
