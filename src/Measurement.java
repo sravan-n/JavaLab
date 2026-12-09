@@ -9,6 +9,35 @@ public class Measurement {
     private double value;
     private String unit;
 
+    public Measurement(String note, double value, String unit) {
+        this.note = (note == null) ? "No Notes" : note;
+        if (isSI(unit)) {
+            this.unit = unit;
+            this.value = value;
+        } else if (isImperial(unit)) {
+            this.unit = convertUnit(unit);
+            this.value = convertValue(unit, value);
+        }
+    }
+
+    public static String convertUnit(String unit) {
+        return switch (unit) {
+            case "ft" -> SI_UNITS[1];
+            case "lb" -> SI_UNITS[2];
+            case "F" -> SI_UNITS[4];
+            default -> unit;
+        };
+    }
+
+    public static double convertValue(String unit, double value) {
+        return switch (unit) {
+            case "ft" -> value * ft2m;
+            case "lb" -> value * lb2kg;
+            case "F" -> (value - 32) * 5 / 9 + 273.15;
+            default -> value;
+        };
+    }
+
     public String getNote() {
         return note;
     }
@@ -22,7 +51,7 @@ public class Measurement {
     }
 
     public boolean isSI(String unit) {
-        for (int i = 0; i <= SI_UNITS.length-1; i++) {
+        for (int i = 0; i <= SI_UNITS.length - 1; i++) {
             if (unit.equals(SI_UNITS[i])) {
                 return true;
             }
@@ -31,40 +60,11 @@ public class Measurement {
     }
 
     public boolean isImperial(String unit) {
-        for (String u: IMPERIAL_UNITS) {
+        for (String u : IMPERIAL_UNITS) {
             if (u.equals(unit)) {
                 return true;
             }
         }
         return false;
-    }
-
-    public static String convertUnit(String unit) {
-        return switch (unit) {
-            case "ft" -> SI_UNITS[1];
-            case "lb" -> SI_UNITS[2];
-            case "F" -> SI_UNITS[4];
-            default -> unit;
-        };
-    }
-
-    public static double convertValue(String unit,  double value) {
-        return switch (unit){
-            case "ft" -> value*ft2m;
-            case "lb" -> value*lb2kg;
-            case "F" -> (value-32)*5/9+273.15;
-            default -> value;
-        };
-    }
-
-    public Measurement(String note, double value, String unit) {
-        this.note = (note == null) ? "No Notes" : note;
-        if (isSI(unit)) {
-            this.unit = unit;
-            this.value = value;
-        } else if (isImperial(unit))  {
-            this.unit = convertUnit(unit);
-            this.value = convertValue(unit, value);
-        }
     }
 }

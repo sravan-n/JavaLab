@@ -3,7 +3,7 @@ public class Lab {
         double meters = Measurement.convertValue("ft", 12.5);
         System.out.println("Converted meters : " + meters);
 
-        Experiment e1  = new Experiment();
+        Experiment e1 = new Experiment();
         e1.addMeasurement("Initial weight", 24.57, "kg");
         e1.addMeasurement("Imperial unit check", 42, "lb");
         e1.addMeasurement("Quite cold", -33.6, "F");
@@ -14,9 +14,9 @@ public class Lab {
         e1.addMeasurement("Electric current", 5, "A");
         e1.addMeasurement("Close to 12 lumen", 1, "cd");
 
-        Experiment e2  = new Experiment("Measure Distance");
+        Experiment e2 = new Experiment("Measure Distance");
         e2.addMeasurement("Quite close", 12.5, "m");
-        e2.addMeasurement("Imperial unit check", 12.5/0.3048, "ft");
+        e2.addMeasurement("Imperial unit check", 12.5 / 0.3048, "ft");
         e2.addMeasurement(null, 5, "ft");
 
         System.out.println(e1.experimentReport());
