@@ -67,4 +67,9 @@ public class Measurement {
         }
         return false;
     }
+
+    @Override
+    public String toString() {
+        return note + "\t" + value + "\t" + unit;
+    }
 }

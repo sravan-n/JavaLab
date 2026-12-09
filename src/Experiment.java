@@ -30,16 +30,17 @@ public class Experiment {
         }
     }
 
-    public String experimentReport() {
+    @Override
+    public String toString() {
         String result = "\nExperiment #" + this.id + "\n" + summary + "\nMeasurements:";
         for (int i = 0; i < measurements.length; i++) {
             if (measurements[i] == null) {
                 break;
             } else {
-                result += "\n\t" + (i + 1) + " " + measurements[i].getNote() + "\t" + measurements[i].getValue() +
-                        " " + measurements[i].getValue();
+                result += "\n\t" + (i + 1) + " " + measurements[i];
             }
         }
         return result;
     }
+
 }

@@ -19,16 +19,16 @@ public class Lab {
         e2.addMeasurement("Imperial unit check", 12.5 / 0.3048, "ft");
         e2.addMeasurement(null, 5, "ft");
 
-        System.out.println(e1.experimentReport());
-        System.out.println(e2.experimentReport());
+        System.out.println(e1.toString());
+        System.out.println(e2); // toString is optional here since we are overriding that method. printing it as spring will call the method automatically
 
         e1.setSummary("Measure different things");
-        System.out.println(e1.experimentReport());
+        System.out.println(e1);
 
         e1.addMeasurement("Final unit", 12, "x");
-        System.out.println(e1.experimentReport());
+        System.out.println(e1);
 
         e1.addMeasurement("Wrong unit", 12.5, "x");
-        System.out.println(e1.experimentReport());
+        System.out.println(e1);
     }
 }
